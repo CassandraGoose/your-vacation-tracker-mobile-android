@@ -1,0 +1,32 @@
+package com.example.vacationtracker.database;
+
+import android.app.Application;
+
+import com.example.vacationtracker.dao.VacationDao;
+import com.example.vacationtracker.entities.Vacation;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class Repository {
+
+    private VacationDao mVacationDao;
+
+    private List<Vacation> mAllVacations;
+
+    private static int THREAD_COUNT = 4;
+
+    static final ExecutorService databaseExecutor = Executors.newFixedThreadPool(THREAD_COUNT);
+    public Repository(Application app) {
+        DatabaseBuilder db = DatabaseBuilder.getDatabase(app);
+
+        mVacationDao = db.vacationDao();
+    }
+
+    public void insert(Vacation vacation) {
+        databaseExecutor.execute(() -> {
+            mVacationDao.insert(vacation);
+        });
+    }
+}
