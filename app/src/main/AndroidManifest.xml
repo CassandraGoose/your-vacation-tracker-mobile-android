@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat">
         <activity
+            android:name=".controllers.VacationDetails"
+            android:exported="false" />
+        <activity
             android:name=".controllers.VacationsList"
             android:exported="false" />
         <activity

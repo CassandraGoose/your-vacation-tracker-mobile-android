@@ -2,6 +2,8 @@ package com.example.vacationtracker.database;
 
 import android.app.Application;
 
+import androidx.lifecycle.LiveData;
+
 import com.example.vacationtracker.dao.VacationDao;
 import com.example.vacationtracker.entities.Vacation;
 
@@ -24,6 +26,9 @@ public class Repository {
         mVacationDao = db.vacationDao();
     }
 
+    public LiveData<List<Vacation>> getmAllVacations() {
+        return mVacationDao.getAllVacations();
+    }
     public void insert(Vacation vacation) {
         databaseExecutor.execute(() -> {
             mVacationDao.insert(vacation);

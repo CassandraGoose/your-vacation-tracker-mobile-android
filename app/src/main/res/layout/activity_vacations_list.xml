@@ -8,12 +8,23 @@
 
 
     <TextView
-        android:id="@+id/textView2"
+        android:id="@+id/vacationsListTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Vacations List"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/vacationListRecycler"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="376dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/vacationsListTextView"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
