@@ -5,11 +5,14 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 
 import com.example.vacationtracker.dao.VacationDao;
 import com.example.vacationtracker.entities.Vacation;
+import com.example.vacationtracker.services.DateConverter;
 
-@Database(entities = { Vacation.class }, version = 1, exportSchema = false)
+@Database(entities = { Vacation.class }, version = 4, exportSchema = false)
+@TypeConverters({DateConverter.class })
 public abstract class DatabaseBuilder extends RoomDatabase {
     public abstract VacationDao vacationDao();
     private static volatile DatabaseBuilder INSTANCE;

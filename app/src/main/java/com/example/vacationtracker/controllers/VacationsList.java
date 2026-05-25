@@ -17,6 +17,8 @@ import com.example.vacationtracker.adapters.VacationAdapter;
 import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Vacation;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 public class VacationsList extends AppCompatActivity {
@@ -38,11 +40,11 @@ public class VacationsList extends AppCompatActivity {
 
         mRepository = new Repository(getApplication());
         // todo remove this lol
-//        Vacation testVacation = new Vacation("Amsterdam Trip", "Hotel Rockwell", "05/06/2027", "06/06/2026");
-//        Vacation testVacation2 = new Vacation("Tokyo in December", "Hotel Name", "12/12/2027", "12/18/2027");
-//
-//        mRepository.insert(testVacation);
-//        mRepository.insert(testVacation2);
+        Vacation testVacation = new Vacation("Amsterdam Trip", "Hotel Rockwell", new Date(1809586800000L), new Date(1809932400000L));
+        Vacation testVacation2 = new Vacation("Tokyo in December", "Hotel Name", new Date(1828594800000L), new Date(1829113200000L));
+
+        mRepository.insert(testVacation);
+        mRepository.insert(testVacation2);
         RecyclerView recyclerView = findViewById(R.id.vacationListRecycler);
 
         mAdapter = new VacationAdapter(this);

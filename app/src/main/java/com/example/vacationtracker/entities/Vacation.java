@@ -3,10 +3,12 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.util.Date;
+
 @Entity(tableName = "vacation")
 public class Vacation {
     @Ignore
-    public Vacation(String title, String hotelName, String startDate, String endDate) {
+    public Vacation(String title, String hotelName, Date startDate, Date endDate) {
         this.title = title;
         this.hotelName = hotelName;
         this.startDate = startDate;
@@ -19,8 +21,8 @@ public class Vacation {
     private int vacationID;
     private String title;
     private String hotelName;
-    private String startDate;
-    private String endDate;
+    private Date startDate;
+    private Date endDate;
     // todo needs title, hotel, start date, end date
 
     public int getVacationID() {
@@ -47,19 +49,19 @@ public class Vacation {
         this.hotelName = hotelName;
     }
 
-    public String getStartDate() {
+    public Date getStartDate() {
         return startDate;
     }
 
-    public void setStartDate(String startDate) {
+    public void setStartDate(Date startDate) {
         this.startDate = startDate;
     }
 
-    public String getEndDate() {
+    public Date getEndDate() {
         return endDate;
     }
 
-    public void setEndDate(String endDate) {
+    public void setEndDate(Date endDate) {
         this.endDate = endDate;
     }
 }
