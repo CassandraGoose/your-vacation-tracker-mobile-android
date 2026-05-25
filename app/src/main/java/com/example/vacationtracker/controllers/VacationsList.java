@@ -1,5 +1,6 @@
 package com.example.vacationtracker.controllers;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -16,6 +17,7 @@ import com.example.vacationtracker.R;
 import com.example.vacationtracker.adapters.VacationAdapter;
 import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Vacation;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -40,11 +42,11 @@ public class VacationsList extends AppCompatActivity {
 
         mRepository = new Repository(getApplication());
         // todo remove this lol
-        Vacation testVacation = new Vacation("Amsterdam Trip", "Hotel Rockwell", new Date(1809586800000L), new Date(1809932400000L));
-        Vacation testVacation2 = new Vacation("Tokyo in December", "Hotel Name", new Date(1828594800000L), new Date(1829113200000L));
-
-        mRepository.insert(testVacation);
-        mRepository.insert(testVacation2);
+//        Vacation testVacation = new Vacation("Amsterdam Trip", "Hotel Rockwell", new Date(1809586800000L), new Date(1809932400000L));
+//        Vacation testVacation2 = new Vacation("Tokyo in December", "Hotel Name", new Date(1828594800000L), new Date(1829113200000L));
+//
+//        mRepository.insert(testVacation);
+//        mRepository.insert(testVacation2);
         RecyclerView recyclerView = findViewById(R.id.vacationListRecycler);
 
         mAdapter = new VacationAdapter(this);
@@ -58,6 +60,12 @@ public class VacationsList extends AppCompatActivity {
             public void onChanged(List<Vacation> vacations) {
                 mAdapter.setVacations(vacations);
             }
+        });
+
+        FloatingActionButton floatingActionButton = findViewById(R.id.floatingActionButton);
+        floatingActionButton.setOnClickListener(view -> {
+            Intent intent = new Intent(VacationsList.this, VacationDetails.class);
+            startActivity(intent);
         });
     }
 }

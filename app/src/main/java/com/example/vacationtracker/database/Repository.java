@@ -34,4 +34,16 @@ public class Repository {
             mVacationDao.insert(vacation);
         });
     }
+
+    public void update(Vacation vacation) {
+        databaseExecutor.execute(() -> {
+            mVacationDao.update(vacation);
+        });
+    }
+
+    public void delete(Vacation vacation) {
+        databaseExecutor.execute(() -> {
+            mVacationDao.delete(vacation);
+        });
+    }
 }
