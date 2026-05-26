@@ -2,6 +2,8 @@ package com.example.vacationtracker.controllers;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -207,16 +209,29 @@ public class VacationDetails extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
 
-        if (id == R.id.notify_start ) {
+        if (id == R.id.notify_start) {
             scheduleNotification(startLong, "Your vacation '" + editTitle.getText().toString() + "' starts today!");
             Toast.makeText(this, "Great! You'll be notified on the Vacation Start Date.", Toast.LENGTH_SHORT).show();
             return true;
         }
+        // todo make ids all have the same style of name? _ or camel
         if (id == R.id.notify_end) {
             scheduleNotification(startLong, "Your vacation '" + editTitle.getText().toString() + "' ends today!");
             Toast.makeText(this, "Great! You'll be notified on the Vacation End Date.", Toast.LENGTH_SHORT).show();
             return true;
         }
+
+        if (id == R.id.copyVacationDetails) {
+            String summary = "Vacation: " + editTitle.getText().toString() + "\n" + "Hotel: " + editHotel.getText().toString() + "\n" + "Dates: " + editStartDate.getText().toString() + " - " + editEndDate.getText().toString();
+
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("Vacation Details", summary);
+            clipboard.setPrimaryClip(clip);
+
+            Toast.makeText(this, "Vacation Details copied to clipboard!", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+
         return super.onOptionsItemSelected(item);
     }
 

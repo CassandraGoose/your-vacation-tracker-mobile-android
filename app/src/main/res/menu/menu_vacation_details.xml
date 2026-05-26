@@ -9,4 +9,8 @@
         android:id="@+id/notify_end"
         android:title="Notify End Date"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/copyVacationDetails"
+        android:title="Copy Vacation Details to Clipboard"
+        app:showAsAction="never" />
 </menu>
