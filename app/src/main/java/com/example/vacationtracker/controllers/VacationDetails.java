@@ -26,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.vacationtracker.R;
 import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Vacation;
+import com.example.vacationtracker.services.DateValidator;
 import com.example.vacationtracker.services.Receiver;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -111,25 +112,13 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         saveButton.setOnClickListener(vacation -> {
+            Date startDate = DateValidator.getValidDate(editStartDate.getText().toString());
+            Date endDate = DateValidator.getValidDate(editEndDate.getText().toString());
 
-            // Note: I used a date picker for my user input collection, so
-            // validation is a little weird. I decided to validate by leaning on
-            // the simple date format tool provided by Java.
-            String startDateString = editStartDate.getText().toString();
-            String endDateString = editEndDate.getText().toString();
-
-            Date startDate;
-            Date endDate;
-
-            try {
-                formatter.setLenient(false);
-                startDate = formatter.parse(startDateString);
-                endDate = formatter.parse(endDateString);
-            } catch (Exception error) {
-                Toast.makeText(this, "Must be valid date.", Toast.LENGTH_LONG).show();
+            if (startDate == null || endDate == null) {
+                Toast.makeText(this, "Date must be a valid date. Please use the date picker.", Toast.LENGTH_LONG).show();
                 return;
             }
-
             if (!endDate.after(startDate)) {
                 Toast.makeText(this, "The End Date cannot be before the Start Date of the vacation.", Toast.LENGTH_LONG).show();
                 return;

@@ -1,13 +1,19 @@
 package com.example.vacationtracker.controllers;
 
-import android.app.AlertDialog;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -16,9 +22,10 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.vacationtracker.R;
 import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Excursion;
+import com.example.vacationtracker.services.DateValidator;
+import com.example.vacationtracker.services.Receiver;
 import com.google.android.material.datepicker.MaterialDatePicker;
 
-import java.sql.Time;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -39,6 +46,7 @@ public class ExcursionDetails extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_excursion_details);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -92,10 +100,17 @@ public class ExcursionDetails extends AppCompatActivity {
 
         if (excursionID != -1) {
             editTitle.setText(title);
-            editDate.setText(formatter.format(new Date(excursionDateLong)));
         }
+        editDate.setText(formatter.format(new Date(excursionDateLong)));
+
 
         saveButton.setOnClickListener(excursion -> {
+            Date excursionDate = DateValidator.getValidDate(editDate.getText().toString());
+
+            if (excursionDate == null) {
+                Toast.makeText(this, "Must be a valid date. Please use the date picker", Toast.LENGTH_LONG).show();
+                return;
+            }
             if (excursionDateLong < vacationStart || excursionDateLong > vacationEnd) {
                 Toast.makeText(this, "The excursion must be during the vacation dates.", Toast.LENGTH_LONG).show();
 
@@ -121,5 +136,30 @@ public class ExcursionDetails extends AppCompatActivity {
                 finish();
             }).setNegativeButton("Cancel", null).show();
         });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_excursion_details, menu);
+        return true;
+    }
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.notify_excursion) {
+            String message = "Excursion '" + editTitle.getText().toString() + "' is today!";
+            Intent intent = new Intent(ExcursionDetails.this, Receiver.class);
+            intent.putExtra("key", message);
+            intent.putExtra("title", "Excursion Alert");
+
+            int requestCode = (int) System.currentTimeMillis();
+            PendingIntent sender = PendingIntent.getBroadcast(ExcursionDetails.this, requestCode, intent, PendingIntent.FLAG_IMMUTABLE);
+
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            alarmManager.set(AlarmManager.RTC_WAKEUP, excursionDateLong, sender);
+
+            Toast.makeText(this, "Notification set for Excursion!", Toast.LENGTH_LONG).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

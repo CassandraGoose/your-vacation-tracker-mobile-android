@@ -13,12 +13,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.VacationTracker">
+        <receiver android:name=".services.Receiver" />
         <activity
             android:name=".controllers.ExcursionsList"
             android:exported="false" />
-
-        <receiver android:name=".services.Receiver" />
-
         <activity
             android:name=".controllers.ExcursionDetails"
             android:exported="false" />
