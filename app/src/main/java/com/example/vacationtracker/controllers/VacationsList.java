@@ -16,11 +16,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.vacationtracker.R;
 import com.example.vacationtracker.adapters.VacationAdapter;
 import com.example.vacationtracker.database.Repository;
-import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
@@ -42,7 +40,7 @@ public class VacationsList extends AppCompatActivity {
             return insets;
         });
         RecyclerView recyclerView = findViewById(R.id.vacationListRecycler);
-        FloatingActionButton floatingActionButton = findViewById(R.id.floatingActionButton);
+        ExtendedFloatingActionButton floatingActionButton = findViewById(R.id.floatingActionButton);
 
         mRepository = new Repository(getApplication());
 
