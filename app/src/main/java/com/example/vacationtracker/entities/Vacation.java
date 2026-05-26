@@ -1,4 +1,5 @@
 package com.example.vacationtracker.entities;
+
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
@@ -15,7 +16,8 @@ public class Vacation {
         this.endDate = endDate;
     }
 
-    public Vacation() {}
+    public Vacation() {
+    }
 
     @PrimaryKey(autoGenerate = true)
     private int vacationID;
@@ -23,7 +25,6 @@ public class Vacation {
     private String hotelName;
     private Date startDate;
     private Date endDate;
-    // todo needs title, hotel, start date, end date
 
     public int getVacationID() {
         return vacationID;
