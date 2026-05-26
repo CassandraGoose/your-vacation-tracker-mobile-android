@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -105,6 +106,24 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         saveButton.setOnClickListener(vacation -> {
+
+            // Note: I used a date picker for my user input collection, so
+            // validation is a little weird. I decided to validate by leaning on
+            // the simple date format tool provided by Java.
+            String startDateString = editStartDate.getText().toString();
+            String endDateString = editEndDate.getText().toString();
+
+            Date startDate;
+            Date endDate;
+
+            try {
+                formatter.setLenient(false);
+                startDate = formatter.parse(startDateString);
+                endDate = formatter.parse(endDateString);
+            } catch (Exception error) {
+                Toast.makeText(this, "Must be valid date.", Toast.LENGTH_LONG).show();
+                return;
+            }
             Vacation updatedVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
 
             updatedVacation.setVacationID(vacationID);
