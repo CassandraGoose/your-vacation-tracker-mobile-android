@@ -14,7 +14,10 @@ import com.example.vacationtracker.R;
 import com.example.vacationtracker.controllers.ExcursionDetails;
 import com.example.vacationtracker.entities.Excursion;
 
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.ExcursionViewHolder> {
 
@@ -62,7 +65,13 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
     public void onBindViewHolder(@NonNull ExcursionAdapter.ExcursionViewHolder holder, int position) {
         if (mExcursions != null) {
             Excursion current = mExcursions.get(position);
-            holder.excursionItemView.setText(current.getTitle());
+
+            SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+            formatter.setTimeZone(TimeZone.getTimeZone("UTC"));
+
+            String dateString = formatter.format(current.getExcursionDate());
+
+            holder.excursionItemView.setText(current.getTitle() + " - " + dateString);
         } else {
             holder.excursionItemView.setText("No excursions for this vacation.");
         }

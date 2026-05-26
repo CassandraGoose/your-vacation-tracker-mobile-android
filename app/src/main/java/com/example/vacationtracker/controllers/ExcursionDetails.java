@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,6 +61,21 @@ public class ExcursionDetails extends AppCompatActivity {
         if (excursionDateLong == -1) {
             excursionDateLong = System.currentTimeMillis();
         }
+
+        String vacationTitle = getIntent().getStringExtra("vacationTitle");
+        long vacationStart = getIntent().getLongExtra("vacationStart", -1);
+        long vacationEnd = getIntent().getLongExtra("vacationEnd", -1);
+
+        TextView titleHeader = findViewById(R.id.excursionVacationTitleHeader);
+        TextView datesHeader = findViewById(R.id.excursionVacationDatesHeader);
+
+        if (excursionID == -1) {
+            titleHeader.setText("Adding Excursion to " + vacationTitle);
+        } else {
+            titleHeader.setText("Editing Excursion in " + vacationTitle);
+        }
+
+        datesHeader.setText(formatter.format(new Date(vacationStart)) + " - " + formatter.format(new Date(vacationEnd)));
 
         editDate.setOnClickListener(v -> {
             MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
