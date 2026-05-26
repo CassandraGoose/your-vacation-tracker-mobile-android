@@ -21,13 +21,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+
 
 import com.example.vacationtracker.R;
-import com.example.vacationtracker.adapters.ExcursionAdapter;
 import com.example.vacationtracker.database.Repository;
-import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 import com.example.vacationtracker.services.Receiver;
 import com.google.android.material.datepicker.MaterialDatePicker;
@@ -168,26 +165,29 @@ public class VacationDetails extends AppCompatActivity {
 //
 //        }
 
-        ExtendedFloatingActionButton addExcursionFloatingButton = findViewById(R.id.addExcursionFab);
+        ExtendedFloatingActionButton manageExcursionFloatingButton = findViewById(R.id.manageExcursionFab);
 
         if (vacationID == -1) {
-            addExcursionFloatingButton.setVisibility(View.GONE);
+            manageExcursionFloatingButton.setVisibility(View.GONE);
         }
 
-        addExcursionFloatingButton.setOnClickListener(v -> {
-            Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
+        manageExcursionFloatingButton.setOnClickListener(v -> {
+            Intent intent = new Intent(VacationDetails.this, ExcursionsList.class);
             intent.putExtra("vacationID", vacationID);
+            intent.putExtra("vacationTitle", editTitle.getText().toString());
+            intent.putExtra("vacationStart", startLong);
+            intent.putExtra("vacationEnd", endLong);
             startActivity(intent);
         });
 // todo can we put these into methods or something? it's chaos in here.
-        RecyclerView excursionRecycler = findViewById(R.id.excurusionListRecycler);
-        ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
-        excursionRecycler.setAdapter(excursionAdapter);
-        excursionRecycler.setLayoutManager(new LinearLayoutManager(this));
 
         repository.getmAllExcursionsForVacation(vacationID).observe(this, excursions -> {
-            excursionAdapter.setmExcursions(excursions);
-            if (excursions != null && excursions.size() > 0) {
+            int count = (excursions != null) ? excursions.size() : 0;
+
+            manageExcursionFloatingButton.setText("Manage Excursions (" + count + ")");
+
+
+            if (count > 0) {
                 deleteButton.setEnabled(false);
                 deleteButton.setAlpha(0.5f);
                 excursionWarningText.setVisibility(View.VISIBLE);
@@ -216,7 +216,7 @@ public class VacationDetails extends AppCompatActivity {
         }
         // todo make ids all have the same style of name? _ or camel
         if (id == R.id.notify_end) {
-            scheduleNotification(startLong, "Your vacation '" + editTitle.getText().toString() + "' ends today!");
+            scheduleNotification(endLong, "Your vacation '" + editTitle.getText().toString() + "' ends today!");
             Toast.makeText(this, "Great! You'll be notified on the Vacation End Date.", Toast.LENGTH_SHORT).show();
             return true;
         }
