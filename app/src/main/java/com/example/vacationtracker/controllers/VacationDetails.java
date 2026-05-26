@@ -124,6 +124,12 @@ public class VacationDetails extends AppCompatActivity {
                 Toast.makeText(this, "Must be valid date.", Toast.LENGTH_LONG).show();
                 return;
             }
+
+            if (!endDate.after(startDate)) {
+                Toast.makeText(this, "The End Date cannot be before the Start Date of the vacation.", Toast.LENGTH_LONG).show();
+                return;
+            }
+
             Vacation updatedVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
 
             updatedVacation.setVacationID(vacationID);
