@@ -7,8 +7,7 @@ import androidx.room.PrimaryKey;
 
 import java.util.Date;
 
-@Entity(tableName = "excursion",
-        foreignKeys = @ForeignKey(entity = Vacation.class, parentColumns = "vacationID", childColumns = "vacationID", onDelete = ForeignKey.CASCADE))
+@Entity(tableName = "excursion", foreignKeys = @ForeignKey(entity = Vacation.class, parentColumns = "vacationID", childColumns = "vacationID", onDelete = ForeignKey.CASCADE))
 public class Excursion {
 
     @Ignore
