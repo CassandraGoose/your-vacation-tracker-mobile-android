@@ -58,7 +58,7 @@ public class ExcursionsList extends AppCompatActivity {
         repository = new Repository(getApplication());
 
         RecyclerView excursionRecycler = findViewById(R.id.excurusionListRecycler);
-        ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
+        ExcursionAdapter excursionAdapter = new ExcursionAdapter(this, vacationTitle, vacationStart, vacationEnd);
         excursionRecycler.setAdapter(excursionAdapter);
         excursionRecycler.setLayoutManager(new LinearLayoutManager(this));
 
@@ -83,14 +83,7 @@ public class ExcursionsList extends AppCompatActivity {
             intent.putExtra("vacationID", vacationID);
             intent.putExtra("vacationStart", vacationStart);
             intent.putExtra("vacationEnd", vacationEnd);
-            startActivity(intent);
-        });
-
-        findViewById(R.id.addExcursionFab).setOnClickListener(v -> {
-            Intent intent = new Intent(ExcursionsList.this, ExcursionDetails.class);
-            intent.putExtra("vacationID", vacationID);
-            intent.putExtra("vacationStart", vacationStart);
-            intent.putExtra("vacationEnd", vacationEnd);
+            intent.putExtra("vacationTitle", vacationTitle);
             startActivity(intent);
         });
     }

@@ -24,8 +24,15 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
     private List<Excursion> mExcursions;
 
     private final LayoutInflater mInflater;
+    private String mVacationTitle;
+    private long mVacationStart, mVacationEnd;
 
-    public ExcursionAdapter(Context context) { mInflater = LayoutInflater.from(context); }
+    public ExcursionAdapter(Context context, String vacationTitle, long vacationStart, long vacationEnd) {
+        mInflater = LayoutInflater.from(context);
+        this.mVacationTitle = vacationTitle;
+        this.mVacationStart = vacationStart;
+        this.mVacationEnd = vacationEnd;
+    }
 
     public class ExcursionViewHolder extends RecyclerView.ViewHolder {
         private final TextView excursionItemView;
@@ -46,6 +53,9 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
                     intent.putExtra("vacationID", currentExcursion.getVacationID());
                     intent.putExtra("title", currentExcursion.getTitle());
                     intent.putExtra("excursionDate", currentExcursion.getExcursionDate().getTime());
+                    intent.putExtra("vacationTitle", mVacationTitle);
+                    intent.putExtra("vacationStart", mVacationStart);
+                    intent.putExtra("vacationEnd", mVacationEnd);
 
                     context.startActivity(intent);
                 }
