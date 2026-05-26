@@ -1,7 +1,12 @@
 package com.example.vacationtracker.controllers;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -22,6 +27,7 @@ import com.example.vacationtracker.adapters.ExcursionAdapter;
 import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
+import com.example.vacationtracker.services.Receiver;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
@@ -189,5 +195,39 @@ public class VacationDetails extends AppCompatActivity {
                 excursionWarningText.setVisibility(View.INVISIBLE);
             }
         });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_vacation_details, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.notify_start ) {
+            scheduleNotification(startLong, "Your vacation '" + editTitle.getText().toString() + "' starts today!");
+            Toast.makeText(this, "Great! You'll be notified on the Vacation Start Date.", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        if (id == R.id.notify_end) {
+            scheduleNotification(startLong, "Your vacation '" + editTitle.getText().toString() + "' ends today!");
+            Toast.makeText(this, "Great! You'll be notified on the Vacation End Date.", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void scheduleNotification(long time, String message) {
+        Intent intent = new Intent(VacationDetails.this, Receiver.class);
+        intent.putExtra("key", message);
+
+        int requestCode = (int) System.currentTimeMillis();
+        PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, requestCode, intent, PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+
+        alarmManager.set(AlarmManager.RTC_WAKEUP, time, sender);
     }
 }
