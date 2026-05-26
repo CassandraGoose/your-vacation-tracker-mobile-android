@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -11,9 +12,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.vacationtracker.R;
+import com.example.vacationtracker.adapters.ExcursionAdapter;
 import com.example.vacationtracker.database.Repository;
+import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 import com.google.android.material.datepicker.MaterialDatePicker;
 
@@ -24,6 +29,7 @@ import java.util.TimeZone;
 
 public class VacationDetails extends AppCompatActivity {
     private EditText editTitle, editHotel, editStartDate, editEndDate;
+    private TextView excursionWarningText;
     private Repository repository;
     private int vacationID;
     private long startLong, endLong;
@@ -38,6 +44,9 @@ public class VacationDetails extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        excursionWarningText = findViewById(R.id.excursionWarningText);
+        excursionWarningText.setVisibility(View.INVISIBLE);
 
         SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
         formatter.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -106,7 +115,7 @@ public class VacationDetails extends AppCompatActivity {
             }
             finish();
         });
- // todo only show the delete button if we're updating not if we are creating.
+        // todo only show the delete button if we're updating not if we are creating.
         deleteButton.setOnClickListener(vacation -> {
             new AlertDialog.Builder(this).setTitle("Delete Vacation").setMessage("Are you sure you want to delete this vacation?").setPositiveButton("Delete", (dialog, which) -> {
                 Vacation deletingVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
@@ -116,5 +125,27 @@ public class VacationDetails extends AppCompatActivity {
             }).setNegativeButton("Cancel", null).show();
         });
 
+        //todo delete when we can add via the ui. 
+        if (vacationID != -1) {
+                Excursion testExcursion = new Excursion("TEST EXCURSION here", vacationID);
+                repository.insert(testExcursion);
+
+
+        }
+// todo can we put these into methods or something? it's chaos in here.
+        RecyclerView excursionRecycler = findViewById(R.id.excurusionListRecycler);
+        ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
+        excursionRecycler.setAdapter(excursionAdapter);
+        excursionRecycler.setLayoutManager(new LinearLayoutManager(this));
+
+        repository.getmAllExcursionsForVacation(vacationID).observe(this, excursions -> {
+            excursionAdapter.setmExcursions(excursions);
+            if (excursions != null && excursions.size() > 0) {
+                deleteButton.setEnabled(false);
+                deleteButton.setAlpha(0.5f);
+                excursionWarningText.setVisibility(View.VISIBLE);
+            }
+
+        });
     }
 }

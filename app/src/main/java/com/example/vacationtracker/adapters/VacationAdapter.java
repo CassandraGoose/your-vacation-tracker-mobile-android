@@ -16,8 +16,6 @@ import com.example.vacationtracker.entities.Vacation;
 
 import java.util.List;
 
-import com.example.vacationtracker.R;
-
 
 public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
 
@@ -36,7 +34,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
         public VacationViewHolder(@NonNull View itemView) {
             super(itemView);
             context = itemView.getContext();
-            vacationItemView = itemView.findViewById(R.id.vacationItemTextView);
+            vacationItemView = itemView.findViewById(R.id.generalItemTextView);
 
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -59,7 +57,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
     @NonNull
     @Override
     public VacationAdapter.VacationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView = mInflater.inflate(R.layout.vacation_list_item, parent, false);
+        View itemView = mInflater.inflate(R.layout.general_list_item, parent, false);
         return new VacationViewHolder(itemView);
     }
 

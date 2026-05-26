@@ -4,7 +4,9 @@ import android.app.Application;
 
 import androidx.lifecycle.LiveData;
 
+import com.example.vacationtracker.dao.ExcursionDao;
 import com.example.vacationtracker.dao.VacationDao;
+import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.concurrent.Executors;
 public class Repository {
 
     private VacationDao mVacationDao;
+    private ExcursionDao mExcursionDao;
 
     private List<Vacation> mAllVacations;
 
@@ -24,6 +27,7 @@ public class Repository {
         DatabaseBuilder db = DatabaseBuilder.getDatabase(app);
 
         mVacationDao = db.vacationDao();
+        mExcursionDao = db.excursionDao();
     }
 
     public LiveData<List<Vacation>> getmAllVacations() {
@@ -44,6 +48,26 @@ public class Repository {
     public void delete(Vacation vacation) {
         databaseExecutor.execute(() -> {
             mVacationDao.delete(vacation);
+        });
+    }
+
+    public LiveData<List<Excursion>> getmAllExcursionsForVacation(int vacationId) { return mExcursionDao.getAllExcursionsForVacation(vacationId); }
+
+    public void insert(Excursion excursion) {
+        databaseExecutor.execute(() -> {
+            mExcursionDao.insert(excursion);
+        });
+    }
+
+    public void update(Excursion excursion) {
+        databaseExecutor.execute(() -> {
+            mExcursionDao.update(excursion);
+        });
+    }
+
+    public void delete(Excursion excursion) {
+        databaseExecutor.execute(() -> {
+            mExcursionDao.delete(excursion);
         });
     }
 }
