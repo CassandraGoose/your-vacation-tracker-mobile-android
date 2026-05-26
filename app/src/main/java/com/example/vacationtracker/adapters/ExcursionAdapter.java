@@ -1,6 +1,7 @@
 package com.example.vacationtracker.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.vacationtracker.R;
+import com.example.vacationtracker.controllers.ExcursionDetails;
 import com.example.vacationtracker.entities.Excursion;
 
 import java.util.List;
@@ -31,6 +33,20 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
             context = itemView.getContext();
             excursionItemView = itemView.findViewById(R.id.generalItemTextView);
 
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    int position = getBindingAdapterPosition();
+                    final Excursion currentExcursion = mExcursions.get(position);
+                    Intent intent = new Intent(context, ExcursionDetails.class);
+                    intent.putExtra("id", currentExcursion.getExcursionID());
+                    intent.putExtra("vacationID", currentExcursion.getVacationID());
+                    intent.putExtra("title", currentExcursion.getTitle());
+                    intent.putExtra("excursionDate", currentExcursion.getExcursionDate().getTime());
+
+                    context.startActivity(intent);
+                }
+            });
             // todo do we wanna do anything with this? allow editing details?
         }
     }

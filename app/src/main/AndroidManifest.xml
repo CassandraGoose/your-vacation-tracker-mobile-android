@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VacationTracker">
         <activity
+            android:name=".controllers.ExcursionDetails"
+            android:exported="false" />
+        <activity
             android:name=".controllers.VacationDetails"
             android:exported="false" />
         <activity

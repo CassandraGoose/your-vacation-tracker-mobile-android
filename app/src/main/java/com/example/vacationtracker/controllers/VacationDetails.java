@@ -1,5 +1,6 @@
 package com.example.vacationtracker.controllers;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -21,6 +22,7 @@ import com.example.vacationtracker.database.Repository;
 import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -126,12 +128,24 @@ public class VacationDetails extends AppCompatActivity {
         });
 
         //todo delete when we can add via the ui. 
-        if (vacationID != -1) {
-                Excursion testExcursion = new Excursion("TEST EXCURSION here", vacationID);
-                repository.insert(testExcursion);
+//        if (vacationID != -1) {
+//                Excursion testExcursion = new Excursion("TEST EXCURSION here", vacationID);
+//                repository.insert(testExcursion);
+//
+//
+//        }
 
+        ExtendedFloatingActionButton addExcursionFloatingButton = findViewById(R.id.addExcursionFab);
 
+        if (vacationID == -1) {
+            addExcursionFloatingButton.setVisibility(View.GONE);
         }
+
+        addExcursionFloatingButton.setOnClickListener(v -> {
+            Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
+            intent.putExtra("vacationID", vacationID);
+            startActivity(intent);
+        });
 // todo can we put these into methods or something? it's chaos in here.
         RecyclerView excursionRecycler = findViewById(R.id.excurusionListRecycler);
         ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
@@ -144,8 +158,11 @@ public class VacationDetails extends AppCompatActivity {
                 deleteButton.setEnabled(false);
                 deleteButton.setAlpha(0.5f);
                 excursionWarningText.setVisibility(View.VISIBLE);
+            } else {
+                deleteButton.setEnabled(true);
+                deleteButton.setAlpha(1.0f);
+                excursionWarningText.setVisibility(View.INVISIBLE);
             }
-
         });
     }
 }

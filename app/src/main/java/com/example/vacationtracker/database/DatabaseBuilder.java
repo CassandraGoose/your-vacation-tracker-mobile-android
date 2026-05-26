@@ -13,7 +13,7 @@ import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 import com.example.vacationtracker.services.DateConverter;
 
-@Database(entities = { Vacation.class, Excursion.class }, version = 8, exportSchema = false)
+@Database(entities = { Vacation.class, Excursion.class }, version = 9, exportSchema = false)
 @TypeConverters({DateConverter.class })
 public abstract class DatabaseBuilder extends RoomDatabase {
     public abstract VacationDao vacationDao();

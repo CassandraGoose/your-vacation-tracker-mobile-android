@@ -12,9 +12,10 @@ import java.util.Date;
 public class Excursion {
 
     @Ignore
-    public Excursion(String title, int vacationID) {
+    public Excursion(String title, int vacationID, Date excursionDate) {
         this.title = title;
         this.vacationID = vacationID;
+        this.excursionDate = excursionDate;
     }
 
     public Excursion() {
@@ -26,6 +27,8 @@ public class Excursion {
     private String title;
 
     private int vacationID;
+
+    private Date excursionDate;
 
     public int getExcursionID() {
         return excursionID;
@@ -41,6 +44,14 @@ public class Excursion {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public Date getExcursionDate() {
+        return excursionDate;
+    }
+
+    public void setExcursionDate(Date excursionDate) {
+        this.excursionDate = excursionDate;
     }
 
     public int getVacationID() {

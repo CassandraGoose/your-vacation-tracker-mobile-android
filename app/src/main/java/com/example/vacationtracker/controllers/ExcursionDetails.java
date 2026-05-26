@@ -1,0 +1,104 @@
+package com.example.vacationtracker.controllers;
+
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.example.vacationtracker.R;
+import com.example.vacationtracker.database.Repository;
+import com.example.vacationtracker.entities.Excursion;
+import com.google.android.material.datepicker.MaterialDatePicker;
+
+import java.sql.Time;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
+public class ExcursionDetails extends AppCompatActivity {
+
+    private EditText editTitle, editDate;
+    private Repository repository;
+
+    private int vacationID;
+    private int excursionID;
+
+    private long excursionDateLong;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_excursion_details);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        editTitle = findViewById(R.id.detailsExcursionTitle);
+        editDate = findViewById(R.id.detailsExcursionDate);
+        Button saveButton = findViewById(R.id.saveExcursionButton);
+        Button deleteButton = findViewById(R.id.deleteExcursionButton);
+
+
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+        formatter.setTimeZone(TimeZone.getTimeZone("UTC"));
+
+        repository = new Repository(getApplication());
+
+        vacationID = getIntent().getIntExtra("vacationID", -1);
+        excursionID = getIntent().getIntExtra("id", -1);
+        String title = getIntent().getStringExtra("title");
+        excursionDateLong = getIntent().getLongExtra("excursionDate", -1);
+        if (excursionDateLong == -1) {
+            excursionDateLong = System.currentTimeMillis();
+        }
+
+        editDate.setOnClickListener(v -> {
+            MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
+                    .setTitleText("Select Excursion Date")
+                    .setSelection(excursionDateLong != -1 ? excursionDateLong : MaterialDatePicker.todayInUtcMilliseconds())
+                    .build();
+
+            datePicker.addOnPositiveButtonClickListener(selection -> {
+                excursionDateLong = selection;
+                editDate.setText(formatter.format(new Date(excursionDateLong)));
+            });
+
+            datePicker.show(getSupportFragmentManager(), "DATE_PICKER");
+        });
+
+        if (excursionID != -1) {
+            editTitle.setText(title);
+            editDate.setText(formatter.format(new Date(excursionDateLong)));
+        }
+
+        saveButton.setOnClickListener(excursion -> {
+            Excursion updatedExcursion = new Excursion(editTitle.getText().toString(), vacationID, new Date(excursionDateLong));
+
+            if (excursionID == -1) {
+                repository.insert(updatedExcursion);
+            } else {
+                updatedExcursion.setExcursionID(excursionID);
+                repository.update(updatedExcursion);
+            }
+            finish();
+        });
+
+        deleteButton.setOnClickListener(excursion -> {
+            new AlertDialog.Builder(this).setTitle("Delete Excursion").setMessage("Are you sure you want to delete this excursion?").setPositiveButton("Delete", (dialog, which) -> {
+                Excursion deletingExcursion = new Excursion(editTitle.getText().toString(), vacationID, new Date(excursionDateLong));
+                deletingExcursion.setExcursionID(excursionID);
+                repository.delete(deletingExcursion);
+                finish();
+            }).setNegativeButton("Cancel", null).show();
+        });
+    }
+}
