@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -58,9 +59,6 @@ public class ExcursionDetails extends AppCompatActivity {
         excursionID = getIntent().getIntExtra("id", -1);
         String title = getIntent().getStringExtra("title");
         excursionDateLong = getIntent().getLongExtra("excursionDate", -1);
-        if (excursionDateLong == -1) {
-            excursionDateLong = System.currentTimeMillis();
-        }
 
         String vacationTitle = getIntent().getStringExtra("vacationTitle");
         long vacationStart = getIntent().getLongExtra("vacationStart", -1);
@@ -68,6 +66,10 @@ public class ExcursionDetails extends AppCompatActivity {
 
         TextView titleHeader = findViewById(R.id.excursionVacationTitleHeader);
         TextView datesHeader = findViewById(R.id.excursionVacationDatesHeader);
+
+        if (excursionDateLong == -1) {
+            excursionDateLong = vacationStart;
+        }
 
         if (excursionID == -1) {
             titleHeader.setText("Adding Excursion to " + vacationTitle);
@@ -78,10 +80,7 @@ public class ExcursionDetails extends AppCompatActivity {
         datesHeader.setText(formatter.format(new Date(vacationStart)) + " - " + formatter.format(new Date(vacationEnd)));
 
         editDate.setOnClickListener(v -> {
-            MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
-                    .setTitleText("Select Excursion Date")
-                    .setSelection(excursionDateLong != -1 ? excursionDateLong : MaterialDatePicker.todayInUtcMilliseconds())
-                    .build();
+            MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker().setTitleText("Select Excursion Date").setSelection(excursionDateLong != -1 ? excursionDateLong : vacationStart).build();
 
             datePicker.addOnPositiveButtonClickListener(selection -> {
                 excursionDateLong = selection;
@@ -97,6 +96,12 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         saveButton.setOnClickListener(excursion -> {
+            if (excursionDateLong < vacationStart || excursionDateLong > vacationEnd) {
+                Toast.makeText(this, "The excursion must be during the vacation dates.", Toast.LENGTH_LONG).show();
+
+                return;
+            }
+
             Excursion updatedExcursion = new Excursion(editTitle.getText().toString(), vacationID, new Date(excursionDateLong));
 
             if (excursionID == -1) {
