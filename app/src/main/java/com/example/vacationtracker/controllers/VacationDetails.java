@@ -150,7 +150,7 @@ public class VacationDetails extends AppCompatActivity {
                 Toast.makeText(this, "Date must be a valid date. Please use the date picker.", Toast.LENGTH_LONG).show();
                 return;
             }
-            if (!endDate.after(startDate)) {
+            if (endDate.getTime() < startDate.getTime()) {
                 Toast.makeText(this, "The End Date cannot be before the Start Date of the vacation.", Toast.LENGTH_LONG).show();
                 return;
             }
