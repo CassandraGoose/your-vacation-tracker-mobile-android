@@ -87,7 +87,7 @@ public class VacationDetails extends AppCompatActivity {
         } else {
             deleteButton.setVisibility(View.VISIBLE);
         }
- // todo add excursions to clibboard saving
+
         editStartDate.setOnClickListener(v -> {
             MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
                     .setTitleText("Select Vacation Start Date")
@@ -139,12 +139,12 @@ public class VacationDetails extends AppCompatActivity {
 
             Vacation updatedVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
 
-            updatedVacation.setVacationID(vacationID);
 
             if (vacationID == -1) {
                 repository.insert(updatedVacation);
                 deleteButton.setVisibility(View.GONE);
             } else {
+                updatedVacation.setVacationID(vacationID);
                 repository.update(updatedVacation);
             }
             finish();

@@ -2,6 +2,8 @@ package com.example.vacationtracker.controllers;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,6 +45,7 @@ public class VacationsList extends AppCompatActivity {
         });
         RecyclerView recyclerView = findViewById(R.id.vacationListRecycler);
         ExtendedFloatingActionButton floatingActionButton = findViewById(R.id.floatingActionButton);
+        TextView noVacationsMessage = findViewById(R.id.noVacationsMessage);
 
         mRepository = new Repository(getApplication());
 
@@ -56,6 +59,14 @@ public class VacationsList extends AppCompatActivity {
             @Override
             public void onChanged(List<Vacation> vacations) {
                 mAdapter.setVacations(vacations);
+
+                if (vacations == null || vacations.isEmpty()) {
+                    noVacationsMessage.setVisibility(View.VISIBLE);
+                    recyclerView.setVisibility(View.INVISIBLE);
+                } else {
+                    noVacationsMessage.setVisibility(View.INVISIBLE);
+                    recyclerView.setVisibility(View.VISIBLE);
+                }
             }
         });
 

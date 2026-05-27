@@ -24,7 +24,6 @@ public interface ExcursionDao {
     @Delete
     void delete(Excursion excursion);
 
-    // todo add order by start date?
-    @Query("SELECT * FROM excursion WHERE vacationID = :vacationId")
+    @Query("SELECT * FROM excursion WHERE vacationID = :vacationId ORDER BY excursionDate")
     LiveData<List<Excursion>> getAllExcursionsForVacation(int vacationId);
 }

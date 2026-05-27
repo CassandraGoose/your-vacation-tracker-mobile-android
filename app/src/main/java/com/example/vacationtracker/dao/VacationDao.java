@@ -23,7 +23,6 @@ public interface VacationDao {
     @Delete
     void delete(Vacation vacation);
 
-    // todo add order by start date?
-    @Query("SELECT * FROM vacation")
+    @Query("SELECT * FROM vacation ORDER BY startDate")
     LiveData<List<Vacation>> getAllVacations();
 }
