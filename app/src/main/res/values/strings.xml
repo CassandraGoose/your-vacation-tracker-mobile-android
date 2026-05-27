@@ -1,4 +1,42 @@
 <resources>
     <string name="app_name">Your Vacation Tracker</string>
     <string name="photoAttribution">Photo by <a href="https://unsplash.com/@goian?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Ian Schneider</a> on <a href="https://unsplash.com/photos/two-women-making-peace-sign-near-the-golden-gate-bridge-jk8rarn6lmw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></string>
+    <string name="welcome_to_your_vacation_tracker">Welcome to Your Vacation Tracker!</string>
+    <string name="track_your_vacations_and_excursions_in_one_spot_add_vacations_edit_details_and_create_excursions_to_prepare_for_your_adventures">Track your vacations and excursions in one spot. Add vacations, edit details, and create excursions to prepare for your adventures.</string>
+    <string name="see_your_vacations">See your vacations</string>
+    <string name="travel_background_image">Travel background image</string>
+    <string name="vacations_list">Vacations List</string>
+    <string name="you_haven_t_added_any_vacations_yet">You haven\'t added any vacations yet.</string>
+    <string name="add_vacation">Add Vacation</string>
+    <string name="add_vacation_in_list">Add Vacation</string>
+    <string name="delete_vacation">Delete Vacation</string>
+    <string name="title">Title</string>
+    <string name="title_edit_hint">Title</string>
+    <string name="hotel">Hotel</string>
+    <string name="hotel_edit_hint">Hotel</string>
+    <string name="start_date">Start Date</string>
+    <string name="start_date_edit_hint">Start Date</string>
+    <string name="end_date">End Date</string>
+    <string name="end_date_edit_hint">End Date</string>
+    <string name="vacation_details">Vacation Details</string>
+    <string name="view_and_edit_your_vacation_details_below_don_t_forget_to_add_excursions_to_complete_your_adventures">View and edit your vacation details below! Don\'t forget to add excursions to complete your adventures.</string>
+    <string name="vacation_cannot_be_deleted_until_all_excursions_are_removed">Vacation cannot be deleted until all excursions are removed.</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="manage_excursions">Manage Excursions</string>
+    <string name="vacation_name">Vacation Name</string>
+    <string name="mm_dd_yyyy_mm_dd_yyyy">MM/DD/YYYY - MM/DD/YYYY</string>
+    <string name="this_vacation_has_no_excursions">This vacation has no excursions.</string>
+    <string name="add_excursion">Add Excursion</string>
+    <string name="adding_excursion_to">Adding Excursion to...</string>
+    <string name="mm_dd_yyyy_mm_dd_yyyy_details">MM/DD/YYYY - MM/DD/YYYY</string>
+    <string name="title_excursion_details">Title</string>
+    <string name="title_exc_details_hint">Title</string>
+    <string name="date_excursion">Date</string>
+    <string name="date_excursion_hint">Date</string>
+    <string name="delete_excursion">Delete Excursion</string>
+    <string name="save_changes_excursion">Save Changes</string>
+    <string name="manage_excursions_vacation_details">Manage Excursions (</string>
+    <string name="editing_excursion_for">"Editing Excursion for:  "</string>
+    <string name="adding_excursion_to_exc_details">"Adding Excursion to "</string>
+
 </resources>

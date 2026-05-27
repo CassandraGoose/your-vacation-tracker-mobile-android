@@ -31,7 +31,6 @@ public class Receiver extends BroadcastReceiver {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         manager.notify(notificationID++, notification);
     }
- // todo do we HAVE to have our below data coming from a dynamic source or can we hard code it. what does the rubric vaguely suggest?
     private void createNotificationChannel(Context context, String id) {
         CharSequence name = "Vacation Channel";
         String description = "Channel for Vacation Alerts";

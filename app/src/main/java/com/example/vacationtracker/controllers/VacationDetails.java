@@ -45,7 +45,15 @@ public class VacationDetails extends AppCompatActivity {
     private int vacationID;
     private long startLong, endLong;
 
+    private Button saveButton, deleteButton;
+
     private List<Excursion> excursionsList;
+
+    private String title, hotel;
+
+    private SimpleDateFormat formatter;
+
+    private ExtendedFloatingActionButton manageExcursionFloatingButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,33 +69,47 @@ public class VacationDetails extends AppCompatActivity {
             return insets;
         });
 
+        initializeFields();
+        setupDateFormatter();
+        repository = new Repository(getApplication());
+        getInitialData();
+        setDeleteButtonVisibility();
+        setupStartDatePicker();
+        setupEndDatePicker();
+        setupFormText();
+        setupSaveButton();
+        setupDeleteButton();
+        setFloatingButtonVisibility();
+        setupFloatingButton();
+        getExcursions();
+    }
+
+    public void initializeFields() {
         excursionWarningText = findViewById(R.id.excursionWarningText);
         excursionWarningText.setVisibility(View.INVISIBLE);
-
-        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
-        formatter.setTimeZone(TimeZone.getTimeZone("UTC"));
-
-        repository = new Repository(getApplication());
-
         editTitle = findViewById(R.id.detailsTitle);
         editHotel = findViewById(R.id.detailsHotel);
         editStartDate = findViewById(R.id.detailsStartDate);
         editEndDate = findViewById(R.id.detailsEndDate);
-        Button saveButton = findViewById(R.id.saveVacationButton);
-        Button deleteButton = findViewById(R.id.deleteVacationButton);
+        saveButton = findViewById(R.id.saveVacationButton);
+        deleteButton = findViewById(R.id.deleteVacationButton);
+        manageExcursionFloatingButton = findViewById(R.id.manageExcursionFab);
+    }
 
+    public void getInitialData() {
         vacationID = getIntent().getIntExtra("id", -1);
-        String title = getIntent().getStringExtra("title");
-        String hotel = getIntent().getStringExtra("hotel");
+        title = getIntent().getStringExtra("title");
+        hotel = getIntent().getStringExtra("hotel");
         startLong = getIntent().getLongExtra("startDate", -1);
         endLong = getIntent().getLongExtra("endDate", -1);
+    }
 
-        if (vacationID == -1) {
-            deleteButton.setVisibility(View.INVISIBLE);
-        } else {
-            deleteButton.setVisibility(View.VISIBLE);
-        }
+    public void setupDateFormatter() {
+        formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+        formatter.setTimeZone(TimeZone.getTimeZone("UTC"));
+    }
 
+    public void setupStartDatePicker() {
         editStartDate.setOnClickListener(v -> {
             MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
                     .setTitleText("Select Vacation Start Date")
@@ -101,7 +123,9 @@ public class VacationDetails extends AppCompatActivity {
 
             datePicker.show(getSupportFragmentManager(), "START_DATE_PICKER");
         });
+    }
 
+    public void setupEndDatePicker() {
         editEndDate.setOnClickListener(v -> {
             MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
                     .setTitleText("Select Vacation End Date")
@@ -115,15 +139,9 @@ public class VacationDetails extends AppCompatActivity {
 
             datePicker.show(getSupportFragmentManager(), "END_DATE_PICKER");
         });
+    }
 
-        if (vacationID != -1) {
-            editTitle.setText(title);
-            editHotel.setText(hotel);
-
-            editStartDate.setText(formatter.format(new Date(startLong)));
-            editEndDate.setText(formatter.format(new Date(endLong)));
-        }
-
+    public void setupSaveButton() {
         saveButton.setOnClickListener(vacation -> {
             Date startDate = DateValidator.getValidDate(editStartDate.getText().toString());
             Date endDate = DateValidator.getValidDate(editEndDate.getText().toString());
@@ -149,7 +167,9 @@ public class VacationDetails extends AppCompatActivity {
             }
             finish();
         });
+    }
 
+    public void setupDeleteButton() {
         deleteButton.setOnClickListener(vacation -> {
             new AlertDialog.Builder(this).setTitle("Delete Vacation").setMessage("Are you sure you want to delete this vacation?").setPositiveButton("Delete", (dialog, which) -> {
                 Vacation deletingVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
@@ -158,13 +178,9 @@ public class VacationDetails extends AppCompatActivity {
                 finish();
             }).setNegativeButton("Cancel", null).show();
         });
+    }
 
-        ExtendedFloatingActionButton manageExcursionFloatingButton = findViewById(R.id.manageExcursionFab);
-
-        if (vacationID == -1) {
-            manageExcursionFloatingButton.setVisibility(View.GONE);
-        }
-
+    public void setupFloatingButton() {
         manageExcursionFloatingButton.setOnClickListener(v -> {
             Intent intent = new Intent(VacationDetails.this, ExcursionsList.class);
             intent.putExtra("vacationID", vacationID);
@@ -173,12 +189,13 @@ public class VacationDetails extends AppCompatActivity {
             intent.putExtra("vacationEnd", endLong);
             startActivity(intent);
         });
-// todo can we put these into methods or something? it's chaos in here.
+    }
 
+    public void getExcursions() {
         repository.getmAllExcursionsForVacation(vacationID).observe(this, excursions -> {
             int count = (excursions != null) ? excursions.size() : 0;
             excursionsList = excursions;
-            manageExcursionFloatingButton.setText("Manage Excursions (" + count + ")");
+            manageExcursionFloatingButton.setText(getString(R.string.manage_excursions_vacation_details) + count + ")");
 
 
             if (count > 0) {
@@ -193,6 +210,29 @@ public class VacationDetails extends AppCompatActivity {
         });
     }
 
+    public void setDeleteButtonVisibility() {
+        if (vacationID == -1) {
+            deleteButton.setVisibility(View.INVISIBLE);
+        } else {
+            deleteButton.setVisibility(View.VISIBLE);
+        }
+    }
+
+    public void setupFormText() {
+        if (vacationID != -1) {
+            editTitle.setText(title);
+            editHotel.setText(hotel);
+
+            editStartDate.setText(formatter.format(new Date(startLong)));
+            editEndDate.setText(formatter.format(new Date(endLong)));
+        }
+    }
+
+    public void setFloatingButtonVisibility() {
+        if (vacationID == -1) {
+            manageExcursionFloatingButton.setVisibility(View.GONE);
+        }
+    }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_details, menu);
@@ -222,7 +262,6 @@ public class VacationDetails extends AppCompatActivity {
             summary.append("Hotel: ").append(editHotel.getText().toString()).append("\n");
             summary.append("Dates: ").append(editStartDate.getText().toString()).append(" - ").append(editEndDate.getText().toString()).append("\n");
             summary.append("Excursions:\n");
-            SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
 
             if (excursionsList != null && excursionsList.size() > 0) {
                 for (Excursion excursion : excursionsList) {

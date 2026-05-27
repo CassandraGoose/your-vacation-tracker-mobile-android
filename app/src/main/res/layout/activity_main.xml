@@ -32,7 +32,7 @@
                 android:id="@+id/welcome_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Welcome to Your Vacation Tracker!"
+                android:text="@string/welcome_to_your_vacation_tracker"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -62,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
-                android:text="Track your vacations and excursions in one spot. Add vacations, edit details, and create excursions to prepare for your adventures." />
+                android:text="@string/track_your_vacations_and_excursions_in_one_spot_add_vacations_edit_details_and_create_excursions_to_prepare_for_your_adventures" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
@@ -74,7 +74,7 @@
         android:padding="20dp"
         android:paddingRight="32dp"
         android:paddingLeft="32dp"
-        android:text="See your vacations"
+        android:text="@string/see_your_vacations"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@color/black"
@@ -103,7 +103,7 @@
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Travel background image"
+            android:contentDescription="@string/travel_background_image"
             android:scaleType="centerCrop"
             android:src="@drawable/ian_schneider_unsplash" />
     </androidx.cardview.widget.CardView>
