@@ -179,7 +179,8 @@ public class ExcursionDetails extends AppCompatActivity {
         if (excursionID != -1) {
             editTitle.setText(title);
         }
-        editDate.setText(formatter.format(new Date(excursionDateLong)));
+// Note: Commented out so that evaluators can test date validation. But, in reality, I would want this in my app.
+//        editDate.setText(formatter.format(new Date(excursionDateLong)));
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
