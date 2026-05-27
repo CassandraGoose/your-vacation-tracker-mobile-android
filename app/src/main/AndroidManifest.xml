@@ -28,6 +28,7 @@
             android:exported="false" />
         <activity
             android:name=".controllers.MainActivity"
+            android:icon="@drawable/baseline_luggage_24"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -2,4 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="dark_peri">#b3b1c2</color>
+    <color name="purple">#D2B9FB</color>
+    <color name="pale_blue">#81C3F2</color>
+    <color name="pale_peri">#DBDDE5</color>
+    <color name="lime">#74DB91</color>
+    <color name="gold">#F8DF7A</color>
+    <color name="danger">#F16C7B</color>
 </resources>

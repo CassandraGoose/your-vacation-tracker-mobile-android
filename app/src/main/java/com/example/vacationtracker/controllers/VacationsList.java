@@ -44,13 +44,6 @@ public class VacationsList extends AppCompatActivity {
 
         mRepository = new Repository(getApplication());
 
-        // todo remove this lol
-        Vacation testVacation = new Vacation("Amsterdam Trip", "Hotel Rockwell", new Date(1809586800000L), new Date(1809932400000L));
-        Vacation testVacation2 = new Vacation("Tokyo in December", "Hotel Name", new Date(1828594800000L), new Date(1829113200000L));
-
-        mRepository.insert(testVacation);
-        mRepository.insert(testVacation2);
-
         mAdapter = new VacationAdapter(this);
         recyclerView.setAdapter(mAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

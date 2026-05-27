@@ -2,6 +2,9 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.VacationTracker" parent="Theme.Material3.DayNight">
         <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="android:windowBackground">#2b2d3b</item>
+        <item name="colorPrimary">#494c65</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
     </style>
 </resources>

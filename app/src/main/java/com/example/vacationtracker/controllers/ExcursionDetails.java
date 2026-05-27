@@ -82,7 +82,7 @@ public class ExcursionDetails extends AppCompatActivity {
         if (excursionID == -1) {
             titleHeader.setText("Adding Excursion to " + vacationTitle);
         } else {
-            titleHeader.setText("Editing Excursion in " + vacationTitle);
+            titleHeader.setText("Editing Excursion for:  " + vacationTitle);
         }
 
         datesHeader.setText(formatter.format(new Date(vacationStart)) + " - " + formatter.format(new Date(vacationEnd)));
