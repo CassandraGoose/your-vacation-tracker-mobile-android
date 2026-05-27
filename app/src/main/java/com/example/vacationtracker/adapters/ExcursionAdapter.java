@@ -60,7 +60,6 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
                     context.startActivity(intent);
                 }
             });
-            // todo do we wanna do anything with this? allow editing details?
         }
     }
 

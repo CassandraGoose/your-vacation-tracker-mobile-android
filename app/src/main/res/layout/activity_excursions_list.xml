@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".controllers.ExcursionsList">
+
     <TextView
         android:id="@+id/vacationTitleHeader"
         android:layout_width="wrap_content"
@@ -28,39 +29,42 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/vacationTitleHeader" />
 
-    <TextView
-        android:id="@+id/noExcursionsMessage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="This vacation has no excursions."
-        android:textSize="16sp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/vacationDatesHeader" />
-
     <androidx.cardview.widget.CardView
         android:id="@+id/recyclerCard"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="12dp"
+        app:cardBackgroundColor="@color/dark_peri"
         app:cardCornerRadius="8dp"
         app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/dark_peri"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/vacationDatesHeader">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/excurusionListRecycler"
-        android:layout_width="match_parent"
-        android:layout_height="473dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/noExcursionsMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="This vacation has no excursions."
+            android:textSize="16sp"
+            android:layout_margin="32dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/vacationDatesHeader" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/excurusionListRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="473dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.cardview.widget.CardView>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -69,8 +73,8 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="Add Excursion"
+        android:textSize="18sp"
         app:icon="@android:drawable/ic_input_add"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:textSize="18sp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

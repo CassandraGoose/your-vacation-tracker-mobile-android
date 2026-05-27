@@ -34,6 +34,7 @@ public class ExcursionsList extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setContentView(R.layout.activity_excursions_list);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -67,8 +68,10 @@ public class ExcursionsList extends AppCompatActivity {
 
             if (excursions == null || excursions.isEmpty()) {
                 noExcursionsMessage.setVisibility(View.VISIBLE);
+                excursionRecycler.setVisibility(View.INVISIBLE);
             } else {
                 noExcursionsMessage.setVisibility(View.INVISIBLE);
+                excursionRecycler.setVisibility(View.VISIBLE);
             }
         });
 

@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        TextView photoAttr = findViewById(R.id.photo_attribution);
+        TextView photoAttr = findViewById(R.id.photoAttribution);
         photoAttr.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
     }
 }

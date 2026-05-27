@@ -25,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.vacationtracker.R;
 import com.example.vacationtracker.database.Repository;
+import com.example.vacationtracker.entities.Excursion;
 import com.example.vacationtracker.entities.Vacation;
 import com.example.vacationtracker.services.DateValidator;
 import com.example.vacationtracker.services.Receiver;
@@ -33,6 +34,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -43,11 +45,16 @@ public class VacationDetails extends AppCompatActivity {
     private int vacationID;
     private long startLong, endLong;
 
+    private List<Excursion> excursionsList;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_vacation_details);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -75,6 +82,12 @@ public class VacationDetails extends AppCompatActivity {
         startLong = getIntent().getLongExtra("startDate", -1);
         endLong = getIntent().getLongExtra("endDate", -1);
 
+        if (vacationID == -1) {
+            deleteButton.setVisibility(View.INVISIBLE);
+        } else {
+            deleteButton.setVisibility(View.VISIBLE);
+        }
+ // todo add excursions to clibboard saving
         editStartDate.setOnClickListener(v -> {
             MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
                     .setTitleText("Select Vacation Start Date")
@@ -136,7 +149,7 @@ public class VacationDetails extends AppCompatActivity {
             }
             finish();
         });
-        // todo only show the delete button if we're updating not if we are creating.
+
         deleteButton.setOnClickListener(vacation -> {
             new AlertDialog.Builder(this).setTitle("Delete Vacation").setMessage("Are you sure you want to delete this vacation?").setPositiveButton("Delete", (dialog, which) -> {
                 Vacation deletingVacation = new Vacation(editTitle.getText().toString(), editHotel.getText().toString(), new Date(startLong), new Date(endLong));
@@ -145,14 +158,6 @@ public class VacationDetails extends AppCompatActivity {
                 finish();
             }).setNegativeButton("Cancel", null).show();
         });
-
-        //todo delete when we can add via the ui. 
-//        if (vacationID != -1) {
-//                Excursion testExcursion = new Excursion("TEST EXCURSION here", vacationID);
-//                repository.insert(testExcursion);
-//
-//
-//        }
 
         ExtendedFloatingActionButton manageExcursionFloatingButton = findViewById(R.id.manageExcursionFab);
 
@@ -172,7 +177,7 @@ public class VacationDetails extends AppCompatActivity {
 
         repository.getmAllExcursionsForVacation(vacationID).observe(this, excursions -> {
             int count = (excursions != null) ? excursions.size() : 0;
-
+            excursionsList = excursions;
             manageExcursionFloatingButton.setText("Manage Excursions (" + count + ")");
 
 
@@ -203,7 +208,7 @@ public class VacationDetails extends AppCompatActivity {
             Toast.makeText(this, "Great! You'll be notified on the Vacation Start Date.", Toast.LENGTH_SHORT).show();
             return true;
         }
-        // todo make ids all have the same style of name? _ or camel
+
         if (id == R.id.notify_end) {
             scheduleNotification(endLong, "Your vacation '" + editTitle.getText().toString() + "' ends today!");
             Toast.makeText(this, "Great! You'll be notified on the Vacation End Date.", Toast.LENGTH_SHORT).show();
@@ -211,7 +216,22 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (id == R.id.copyVacationDetails) {
-            String summary = "Vacation: " + editTitle.getText().toString() + "\n" + "Hotel: " + editHotel.getText().toString() + "\n" + "Dates: " + editStartDate.getText().toString() + " - " + editEndDate.getText().toString();
+            StringBuilder summary = new StringBuilder();
+
+            summary.append("Vacation: ").append(editTitle.getText().toString()).append("\n");
+            summary.append("Hotel: ").append(editHotel.getText().toString()).append("\n");
+            summary.append("Dates: ").append(editStartDate.getText().toString()).append(" - ").append(editEndDate.getText().toString()).append("\n");
+            summary.append("Excursions:\n");
+            SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+
+            if (excursionsList != null && excursionsList.size() > 0) {
+                for (Excursion excursion : excursionsList) {
+                    String dateString = formatter.format(excursion.getExcursionDate());
+                    summary.append("- ").append(excursion.getTitle()).append(" - ").append(dateString).append("\n");
+                }
+            } else {
+                summary.append("No excursions planned for this vacation.");
+            }
 
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = ClipData.newPlainText("Vacation Details", summary);

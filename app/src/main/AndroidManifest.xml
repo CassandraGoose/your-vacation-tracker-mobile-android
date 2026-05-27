@@ -16,15 +16,23 @@
         <receiver android:name=".services.Receiver" />
         <activity
             android:name=".controllers.ExcursionsList"
+            android:parentActivityName=".controllers.VacationDetails"
+            android:launchMode="singleTop"
             android:exported="false" />
         <activity
             android:name=".controllers.ExcursionDetails"
+            android:parentActivityName=".controllers.ExcursionsList"
+            android:launchMode="singleTop"
             android:exported="false" />
         <activity
             android:name=".controllers.VacationDetails"
+            android:parentActivityName=".controllers.VacationsList"
+            android:launchMode="singleTop"
             android:exported="false" />
         <activity
             android:name=".controllers.VacationsList"
+            android:parentActivityName=".controllers.MainActivity"
+            android:launchMode="singleTop"
             android:exported="false" />
         <activity
             android:name=".controllers.MainActivity"

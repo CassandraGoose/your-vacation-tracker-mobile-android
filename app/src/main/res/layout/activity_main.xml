@@ -8,7 +8,7 @@
     tools:context=".controllers.MainActivity">
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/headerMainCard"
+        android:id="@+id/header_main_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
@@ -29,7 +29,7 @@
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/welcomeText"
+                android:id="@+id/welcome_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Welcome to Your Vacation Tracker!"
@@ -49,7 +49,7 @@
         app:layout_constraintBottom_toTopOf="@+id/toVacationsScreenButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/headerMainCard">
+        app:layout_constraintTop_toBottomOf="@+id/header_main_card">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -95,7 +95,7 @@
         android:layout_marginTop="24dp"
         app:cardCornerRadius="4dp"
         app:cardElevation="4dp"
-        app:layout_constraintBottom_toTopOf="@+id/photo_attribution"
+        app:layout_constraintBottom_toTopOf="@+id/photoAttribution"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toVacationsScreenButton">
@@ -109,10 +109,10 @@
     </androidx.cardview.widget.CardView>
 
     <TextView
-        android:id="@+id/photo_attribution"
+        android:id="@+id/photoAttribution"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/photo_attribution"
+        android:text="@string/photoAttribution"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:textColorLink="@color/black"
