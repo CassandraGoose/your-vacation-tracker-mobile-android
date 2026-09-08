@@ -8,6 +8,28 @@
 
 ---
 
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><a href="./appimages/step1.png"><img src="./appimages/step1.png" width="240"></a><br/><em>A user starts from the home screen.</em></td>
+    <td align="center" width="33%"><a href="./appimages/step2.png"><img src="./appimages/step2.png" width="240"></a><br/><em>A user can view their list of vacations</em></td>
+    <td align="center" width="33%"><a href="./appimages/step3.png"><img src="./appimages/step3.png" width="240"></a><br/><em>A user can create a new vacation</em></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="./appimages/step4.png"><img src="./appimages/step4.png" width="240"></a><br/><em>A user can edit an existing vacation</em></td>
+    <td align="center" width="33%"><a href="./appimages/step5.png"><img src="./appimages/step5.png" width="240"></a><br/><em>A user can add an excursion to a vacation</em></td>
+    <td align="center" width="33%"><a href="./appimages/step6.png"><img src="./appimages/step6.png" width="240"></a><br/><em>A user can see the excursions for a vacation</em></td>
+  </tr>
+  <tr>
+  <td align="center" width="33%"><a href="./appimages/step6.5.png"><img src="./appimages/step6.5.png" width="240"></a><br/><em>A user can edit an excursion</em></td>
+    <td align="center" width="33%"><a href="./appimages/step7.png"><img src="./appimages/step7.png" width="240"></a><br/><em>A user can set up notifications for a vacation or excursion and copy details about the vacation to their clipboard</em></td>
+    <td align="center" width="33%"></td>
+    <td align="center" width="33%"></td>
+  </tr>
+</table>
+
+---
+
 ## To operate this application, follow these directions: 
 
 - To add a vacation:
